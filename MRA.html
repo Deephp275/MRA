@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical Report Analyzer</title>
+  <style>
+    /* Global Styles */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #4056a1;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      background-image: url('https://images.unsplash.com/photo-1580281657529-9c7cc860b307?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(64, 86, 161, 0.75);
+      z-index: 0;
+    }
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    main {
+      max-width: 720px;
+      background: white;
+      margin: -60px auto 40px;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    h2 {
+      color: #4056a1;
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      color: #4056a1;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select, textarea, input[type="file"] {
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      border: 2px solid #ACB6E5;
+      border-radius: 12px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, select:focus, textarea:focus, input[type="file"]:focus {
+      border-color: #28527a;
+      outline: none;
+      box-shadow: 0 0 8px rgba(40, 82, 122, 0.5);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    button {
+      padding: 16px;
+      font-size: 1.15rem;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #4056a1, #283d75);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.4s ease;
+      box-shadow: 0 6px 15px rgba(40, 82, 122, 0.5);
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #283d75, #4056a1);
+      box-shadow: 0 8px 20px rgba(40, 82, 122, 0.75);
+    }
+
+    .result {
+      margin-top: 35px;
+      padding: 25px 30px;
+      background-color: #e7f0fd;
+      border-left: 8px solid #4056a1;
+      border-radius: 14px;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      box-shadow: 0 3px 10px rgba(64, 86, 161, 0.2);
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    footer {
+      text-align: center;
+      color: #4056a1;
+      margin: 40px 0 25px;
+      font-size: 1rem;
+      font-style: italic;
+      user-select: none;
+    }
+
+    /* Image banner */
+    .hero-img {
+      max-width: 150px;
+      display: block;
+      margin: 15px auto 35px;
+      animation: floatUp 3s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 8px rgba(64,86,161,0.4));
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes floatUp {
+      from {transform: translateY(0px);}
+      to {transform: translateY(-15px);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Medical Report Analyzer
+  </header>
+
+  <main>
+    <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Medical Report" class="hero-img" />
+
+    <h2>Upload Your Medical Reports & Personal Details</h2>
+    <form id="reportForm" autocomplete="off">
+      <div>
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+      <div>
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required />
+      </div>
+      <div>
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender" required>
+          <option value="" disabled selected>Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="medicalHistory">Medical History (optional):</label>
+        <textarea id="medicalHistory" name="medicalHistory" rows="4" placeholder="E.g. Allergies, chronic conditions..."></textarea>
+      </div>
+      <div>
+        <label for="reportFile">Upload Medical Report:</label>
+        <input type="file" id="reportFile" name="reportFile" accept=".pdf,.jpg,.jpeg,.png" required />
+      </div>
+      <button type="submit">Analyze Report</button>
+    </form>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </main>
+
+  <footer>Note: This tool provides suggestions only. Please consult a healthcare professional for medical advice.</footer>
+
+  <script>
+    document.getElementById('reportForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = e.target.name.value.trim();
+      const resultBox = document.getElementById('result');
+      // Smooth fade-out and fade-in on updating result
+      resultBox.style.opacity = '0';
+      setTimeout(() => {
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `
+          <strong>Hello, ${name}</strong><br />
+          Based on your report analysis, please consider:<br />
+          - Avoid high sugar and processed foods.<br />
+          - Increase intake of fresh vegetables and fruits.<br />
+          - Take prescribed medications as advised by your doctor.<br />
+          - Stay hydrated and exercise regularly.<br />
+          <em>(This is a demo result. Real AI integration needed for actual analysis.)</em>
+        `;
+        resultBox.style.opacity = '1';
+      }, 300);
+    });
+  </script>
+</body>
+</html>
